@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nepalgunj Skin Center - Patient Record Management Dashboard. Select between Consultation and Treatment patient records to manage client lists and payments.">
+  
+  <title>Nepalgunj Skin Center - Patient Record Dashboard</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Page Container (for smooth transitions) -->
+  <div class="page-container" id="pageContainer">
+
+    <!-- ========== HEADER ========== -->
+    <header class="app-header" role="banner">
+      <div class="logo-wrapper">
+        <img src="Skin-logo.png" alt="Nepalgunj Skin Center Logo" class="clinic-logo" id="clinicLogo">
+      </div>
+      <div class="title-group">
+        <h1 class="clinic-title">Nepalgunj Skin Center</h1>
+        <p class="system-title">Patient Record Management System</p>
+        <p class="subtitle">Select the type of patient record you would like to manage.</p>
+      </div>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content" role="main">
+      <div class="dashboard-grid">
+
+        <!-- Option 1: Consultation Patient -->
+        <a href="../consultation/index.html" class="dashboard-card consultation-card" id="btnConsultation" aria-label="Open Consultation Form">
+          <div class="card-glow"></div>
+          
+          <!-- Animated Clipboard & Stethoscope Icon -->
+          <div class="icon-container">
+            <svg class="svg-animate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <!-- Clipboard Board -->
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+              <!-- Clipboard Clip -->
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1" fill="currentColor" opacity="0.15" />
+              <!-- Clipboard lines -->
+              <line x1="9" y1="9" x2="15" y2="9" stroke-dasharray="1 1" />
+              <line x1="9" y1="13" x2="15" y2="13" />
+              <line x1="9" y1="17" x2="13" y2="17" />
+              <!-- Stethoscope tubing (decorative) -->
+              <path d="M12 11c1-1.5 3-1.5 3 0 0 2-3 2.5-3 4" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1 1.5" opacity="0.8" />
+            </svg>
+          </div>
+
+          <h2 class="card-title">Consultation Patient</h2>
+          <p class="card-desc">Register and manage consultation patient records, skin analysis, and payment details.</p>
+          
+          <button class="card-btn" tabindex="-1">
+            <span>Open Consultation Form</span>
+            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </a>
+
+        <!-- Option 2: Treatment Patient -->
+        <a href="../pt-2/index.html" class="dashboard-card treatment-card" id="btnTreatment" aria-label="Open Treatment Form">
+          <div class="card-glow"></div>
+          
+          <!-- Animated Skin Laser / Dermatological Icon -->
+          <div class="icon-container">
+            <svg class="svg-animate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <!-- Laser Handpiece body -->
+              <path d="M5 18l3-3 5 5 3-3" />
+              <path d="M11.5 14.5L18 8l3 3-6.5 6.5-3-3z" fill="currentColor" opacity="0.15" />
+              <path d="M18 8l2-2a2.121 2.121 0 1 1 3 3l-2 2" />
+              <!-- Laser emitting nozzle -->
+              <line x1="5" y1="18" x2="2" y2="21" stroke-width="2.5" />
+              <!-- Laser scanning rays (Pulsating) -->
+              <line class="laser-ray" x1="2" y1="21" x2="8" y2="21" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2" />
+              <line class="laser-ray" x1="2" y1="21" x2="2" y2="15" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2" />
+              <!-- Sparkling / Clean indicator -->
+              <path d="M12 3l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2z" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+
+          <h2 class="card-title">Treatment Patient</h2>
+          <p class="card-desc">Register and manage treatment records, procedures, assistants, and payment information.</p>
+          
+          <button class="card-btn" tabindex="-1">
+            <span>Open Treatment Form</span>
+            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </a>
+
+      </div>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="app-footer" role="contentinfo">
+      <div class="footer-inner">
+        <span class="footer-brand">Nepalgunj Skin Center</span>
+        <span class="footer-system">Patient Record Management System</span>
+        <span class="footer-copyright">&copy; <span id="currentYear"></span> Nepalgunj Skin Center. All rights reserved.</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Main JavaScript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

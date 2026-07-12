@@ -1,0 +1,736 @@
+/* ============================================================
+   Nepalgunj Skin Center — Patient Record Dashboard
+   Premium Stylesheet (Teal, Sky Blue, Dark Navy & Lavender theme)
+   ============================================================ */
+
+/* ── Design Tokens ───────────────────────────────────────── */
+:root {
+  /* Colors matched to the clinic's logo */
+  --clr-sky-blue:    #29ABE2;
+  --clr-navy:        #1C2D6B;
+  --clr-lavender:    #7B68C8;
+  --clr-teal:        #0D9E9E;
+  --clr-teal-light:  #2CB8C5;
+  --clr-teal-hover:  #0A8080;
+  
+  /* Surrounding palettes */
+  --clr-bg-gradient: linear-gradient(135deg, #EFF9FE 0%, #F3F1FB 50%, #EBF6FA 100%);
+  --clr-white:       #FFFFFF;
+  --clr-gray-50:     #F8FAFC;
+  --clr-gray-100:    #F1F5F9;
+  --clr-gray-200:    #E2E8F0;
+  --clr-gray-500:    #64748B;
+  --clr-gray-600:    #475569;
+  --clr-gray-700:    #334155;
+  --clr-gray-800:    #1E293B;
+  --clr-gray-900:    #0F172A;
+
+  /* Glassmorphism settings */
+  --glass-bg:        rgba(255, 255, 255, 0.7);
+  --glass-border:    1px solid rgba(255, 255, 255, 0.6);
+  --glass-shadow:    0 15px 35px -5px rgba(28, 45, 107, 0.08), 0 5px 15px -5px rgba(28, 45, 107, 0.04);
+  --glass-shadow-hover: 0 30px 60px -10px rgba(28, 45, 107, 0.15), 0 10px 25px -5px rgba(28, 45, 107, 0.08);
+
+  /* Fonts */
+  --font-sans:       'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display:    'Outfit', 'Inter', sans-serif;
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition:      300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  --spring:          400ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ── Reset & Base Styles ─────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--clr-gray-800);
+  background: var(--clr-bg-gradient);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+/* Background soft decorative shapes */
+body::before, body::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(120px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+body::before {
+  width: 400px;
+  height: 400px;
+  background: var(--clr-sky-blue);
+  top: -100px;
+  left: -100px;
+}
+
+body::after {
+  width: 500px;
+  height: 500px;
+  background: var(--clr-lavender);
+  bottom: -150px;
+  right: -100px;
+}
+
+/* ── Animations ──────────────────────────────────────────── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 0.95;
+  }
+}
+
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes icon-pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(13, 158, 158, 0));
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 12px rgba(13, 158, 158, 0.25));
+  }
+}
+
+@keyframes pulse-ray {
+  0%, 100% {
+    opacity: 0.3;
+    stroke-width: 1.5;
+  }
+  50% {
+    opacity: 1;
+    stroke-width: 3.5;
+  }
+}
+
+/* ── Layout & Structure ──────────────────────────────────── */
+
+/* Smooth page entry load styling */
+.page-container {
+  opacity: 0;
+  animation: fadeIn var(--transition-slow) forwards;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Exit transition support class */
+.fade-out {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+/* Header */
+.app-header {
+  padding: 3rem 1.5rem 1.5rem 1.5rem;
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.logo-wrapper {
+  margin-bottom: 1.5rem;
+  display: inline-block;
+}
+
+.clinic-logo {
+  height: 130px;
+  width: auto;
+  object-fit: contain;
+  animation: float 4s ease-in-out infinite;
+  filter: drop-shadow(0 8px 16px rgba(28, 45, 107, 0.08));
+}
+
+.title-group {
+  margin-top: 0.5rem;
+}
+
+.clinic-title {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--clr-navy);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.system-title {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--clr-teal);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 0.5rem;
+}
+
+.subtitle {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--clr-gray-600);
+  margin-top: 0.75rem;
+  font-weight: 400;
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem 4rem 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  width: 100%;
+}
+
+/* Dashboard Option Cards */
+.dashboard-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: var(--glass-border);
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  box-shadow: var(--glass-shadow);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--spring), box-shadow var(--spring), border-color var(--transition);
+  cursor: pointer;
+}
+
+/* Inner glow ring on hover */
+.dashboard-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  padding: 1.5px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 50%, rgba(41,171,226,0.2) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.6;
+  transition: opacity var(--transition);
+}
+
+.dashboard-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.dashboard-card:hover::after {
+  opacity: 1;
+}
+
+/* Light glowing circle in the background on hover */
+.card-glow {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  top: -90px;
+  right: -90px;
+  background: radial-gradient(circle, rgba(41, 171, 226, 0.15) 0%, rgba(41, 171, 226, 0) 70%);
+  z-index: 0;
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.dashboard-card:hover .card-glow {
+  transform: scale(1.4);
+}
+
+/* Specific glows for Consultation & Treatment card */
+.consultation-card:hover {
+  border-color: rgba(123, 104, 200, 0.35);
+  box-shadow: var(--glass-shadow-hover), 0 0 30px rgba(123, 104, 200, 0.12);
+}
+
+.consultation-card:hover .card-glow {
+  background: radial-gradient(circle, rgba(123, 104, 200, 0.2) 0%, rgba(123, 104, 200, 0) 70%);
+}
+
+.treatment-card:hover {
+  border-color: rgba(13, 158, 158, 0.35);
+  box-shadow: var(--glass-shadow-hover), 0 0 30px rgba(13, 158, 158, 0.12);
+}
+
+.treatment-card:hover .card-glow {
+  background: radial-gradient(circle, rgba(13, 158, 158, 0.2) 0%, rgba(13, 158, 158, 0) 70%);
+}
+
+/* Icons styling */
+.icon-container {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+  box-shadow: 0 10px 25px -5px rgba(28, 45, 107, 0.05);
+  position: relative;
+  z-index: 1;
+  transition: transform var(--spring), background var(--transition);
+}
+
+.dashboard-card:hover .icon-container {
+  transform: scale(1.08);
+}
+
+.consultation-card .icon-container {
+  color: var(--clr-lavender);
+  border: 1px solid rgba(123, 104, 200, 0.15);
+}
+
+.treatment-card .icon-container {
+  color: var(--clr-teal);
+  border: 1px solid rgba(13, 158, 158, 0.15);
+}
+
+.consultation-card:hover .icon-container {
+  background: rgba(123, 104, 200, 0.05);
+}
+
+.treatment-card:hover .icon-container {
+  background: rgba(13, 158, 158, 0.05);
+}
+
+/* SVG loop animation states */
+.svg-animate {
+  width: 52px;
+  height: 52px;
+}
+
+.consultation-card:hover .svg-animate {
+  animation: icon-pulse 2s ease-in-out infinite;
+}
+
+.treatment-card:hover .svg-animate {
+  animation: icon-pulse 2.2s ease-in-out infinite;
+}
+
+/* Laser Ray loop inside SVG */
+.laser-ray {
+  animation: pulse-ray 1.5s infinite;
+}
+
+/* Card Typography */
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--clr-navy);
+  margin-bottom: 0.8rem;
+  position: relative;
+  z-index: 1;
+}
+
+.card-desc {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--clr-gray-600);
+  margin-bottom: 2.2rem;
+  max-width: 320px;
+  flex-grow: 1;
+  position: relative;
+  z-index: 1;
+}
+
+/* Dashboard Action Button */
+.card-btn {
+  width: 100%;
+  padding: 1.1rem 2rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 14px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  box-shadow: 0 4px 12px rgba(28, 45, 107, 0.06);
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  transition: all var(--transition);
+}
+
+/* Button ripple container */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-effect 0.6s linear;
+  background-color: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+}
+
+@keyframes ripple-effect {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.consultation-card .card-btn {
+  background: linear-gradient(135deg, var(--clr-lavender) 0%, #6854b7 100%);
+  color: var(--clr-white);
+  box-shadow: 0 4px 14px rgba(123, 104, 200, 0.3);
+}
+
+.consultation-card .card-btn:hover {
+  background: linear-gradient(135deg, #8a78d4 0%, var(--clr-lavender) 100%);
+  box-shadow: 0 6px 20px rgba(123, 104, 200, 0.45);
+}
+
+.treatment-card .card-btn {
+  background: linear-gradient(135deg, var(--clr-teal-light) 0%, var(--clr-teal) 100%);
+  color: var(--clr-white);
+  box-shadow: 0 4px 14px rgba(44, 184, 197, 0.3);
+}
+
+.treatment-card .card-btn:hover {
+  background: linear-gradient(135deg, #37c7d4 0%, var(--clr-teal-light) 100%);
+  box-shadow: 0 6px 20px rgba(44, 184, 197, 0.45);
+}
+
+.btn-arrow {
+  transition: transform var(--transition);
+}
+
+.dashboard-card:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+.app-footer {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  border-top: 1px solid rgba(28, 45, 107, 0.05);
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  margin-top: auto;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--clr-navy);
+}
+
+.footer-system {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--clr-teal);
+  letter-spacing: 1px;
+}
+
+.footer-copyright {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--clr-gray-500);
+  margin-top: 0.5rem;
+}
+
+
+/* ── Responsive Media Queries ───────────────────────────── */
+
+@media (max-width: 900px) {
+  .clinic-logo {
+    height: 100px;
+  }
+
+  .clinic-title {
+    font-size: 2rem;
+  }
+
+  .dashboard-grid {
+    gap: 1.5rem;
+  }
+  
+  .dashboard-card {
+    padding: 2.5rem 2rem;
+  }
+
+  .icon-container {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 1.5rem;
+  }
+
+  .svg-animate {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    padding: 2rem 1.25rem 1.25rem 1.25rem;
+  }
+  
+  .clinic-logo {
+    height: 85px;
+  }
+  
+  .clinic-title {
+    font-size: 1.75rem;
+  }
+  
+  .system-title {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+  
+  .subtitle {
+    font-size: 0.9rem;
+  }
+  
+  .main-content {
+    padding: 1.5rem 1.25rem 3rem 1.25rem;
+  }
+  
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin: 0 auto;
+    gap: 1.75rem;
+  }
+  
+  .dashboard-card {
+    padding: 2.5rem 2rem;
+  }
+
+  .card-btn {
+    padding: 1rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .footer-inner {
+    gap: 0.35rem;
+  }
+
+  .footer-brand {
+    font-size: 0.85rem;
+  }
+
+  .footer-system {
+    font-size: 0.75rem;
+  }
+
+  .footer-copyright {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: 1.5rem 1rem 1rem 1rem;
+  }
+
+  .logo-wrapper {
+    margin-bottom: 1rem;
+  }
+
+  .clinic-logo {
+    height: 70px;
+  }
+
+  .clinic-title {
+    font-size: 1.45rem;
+  }
+
+  .system-title {
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+  }
+
+  .main-content {
+    padding: 1rem 0.75rem 2.5rem 0.75rem;
+  }
+  
+  .dashboard-card {
+    padding: 2rem 1.5rem;
+    border-radius: 18px;
+  }
+
+  .dashboard-card::after {
+    border-radius: 18px;
+  }
+
+  .icon-container {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 1.25rem;
+  }
+
+  .svg-animate {
+    width: 42px;
+    height: 42px;
+  }
+  
+  .card-title {
+    font-size: 1.35rem;
+    margin-bottom: 0.6rem;
+  }
+  
+  .card-desc {
+    font-size: 0.88rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+
+  .card-btn {
+    padding: 0.9rem 1.25rem;
+    font-size: 0.9rem;
+    border-radius: 12px;
+  }
+
+  .app-footer {
+    padding: 1.75rem 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .clinic-logo {
+    height: 60px;
+  }
+
+  .clinic-title {
+    font-size: 1.3rem;
+  }
+
+  .system-title {
+    font-size: 0.72rem;
+  }
+
+  .subtitle {
+    font-size: 0.8rem;
+  }
+
+  .dashboard-card {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .icon-container {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 1rem;
+  }
+
+  .svg-animate {
+    width: 36px;
+    height: 36px;
+  }
+
+  .card-title {
+    font-size: 1.2rem;
+  }
+
+  .card-desc {
+    font-size: 0.82rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-btn {
+    padding: 0.8rem 1rem;
+    font-size: 0.85rem;
+    gap: 0.5rem;
+  }
+}
